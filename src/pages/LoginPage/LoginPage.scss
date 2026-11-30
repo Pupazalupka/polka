@@ -1,0 +1,359 @@
+.login-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background-color: var(--dark-cream);
+  color: var(--bg-menu);
+
+  // ---------- уведомление (Notice) ----------
+  &__notice {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  // ---------- левая часть с фото ----------
+  &__aside {
+    position: relative;
+    flex: 0 0 46%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 65px 79px 60px;
+    color: var(--bg-white);
+    background:
+      linear-gradient(180deg, rgba(36, 26, 18, 0.35) 0%, rgba(36, 26, 18, 0.6) 100%),
+      url('/img/login-bg.jpg') center / cover no-repeat;
+    background-color: var(--bg-menu);
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    color: var(--cream);
+    font-size: var(--font-size-heading2);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  &__logo-icon svg path {
+    fill: var(--cream);
+  }
+
+  &__hero {
+    margin-block: auto;
+    padding-top: 40px;
+
+    h1 {
+      margin-bottom: 24px;
+      font-size: 44px;
+      line-height: 1.2;
+      font-weight: var(--font-weight-bold);
+    }
+
+    p {
+      font-size: var(--font-size-m);
+      line-height: 1.55;
+      font-weight: 300;
+      color: var(--cream);
+    }
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--font-size-body);
+    color: var(--cream);
+  }
+
+  &__feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--dark-cream);
+  }
+
+  // ---------- правая часть с формой ----------
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 34px 48px 40px;
+    min-width: 0;
+  }
+
+  &__back {
+    align-self: flex-end;
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-bold);
+    color: var(--gray);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--btn-bordo);
+    }
+  }
+
+  &__box {
+    width: 100%;
+    max-width: 520px;
+    margin-block: auto;
+  }
+
+  &__title {
+    margin-bottom: 14px;
+    font-size: var(--font-size-heading1);
+    font-weight: var(--font-weight-bold);
+    color: var(--bg-menu);
+  }
+
+   &__subtitle {
+    padding-top: 12px; 
+    margin-bottom: 40px; 
+    font-size: var(--font-size-body);
+    color: var(--gray);
+  }
+
+  // ---------- вкладки ----------
+  &__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 40px; 
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border-notice);
+  }
+
+  &__tab {
+    padding: 13px 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: -1px;
+    background: transparent;
+    font-family: inherit;
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-bold);
+    color: var(--gray);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--btn-bordo);
+    }
+
+    &_active {
+      background-color: var(--bg-white);
+      border-bottom-color: var(--btn-bordo);
+      color: var(--btn-bordo);
+    }
+  }
+
+  // ---------- поля ----------
+  &__form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__field {
+    margin-bottom: 20px;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-bold);
+    color: var(--bg-menu);
+  }
+
+  &__input {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border: 1px solid var(--border-notice);
+    border-radius: 10px;
+    background-color: var(--bg-white);
+    font-family: inherit;
+    font-size: var(--font-size-body);
+    color: var(--bg-menu);
+    outline: none;
+    user-select: text; // на :root стоит user-select: none, в Safari из-за этого нельзя печатать
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: var(--gray);
+      opacity: 0.7;
+    }
+
+    &:focus {
+      border-color: var(--btn-bordo);
+      box-shadow: 0 0 0 3px rgba(118, 47, 60, 0.12);
+    }
+
+    &_error {
+      border-color: var(--btn-dark-bordo);
+    }
+  }
+
+  &__error {
+    margin-top: 6px;
+    font-size: var(--font-size-caption);
+    color: var(--btn-dark-bordo);
+  }
+
+  &__password {
+    position: relative;
+
+    .login-page__input {
+      padding-right: 48px;
+    }
+  }
+
+  &__eye {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--btn-bordo);
+    }
+  }
+
+  // ---------- «запомнить» и «забыли пароль» ----------
+  &__options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  &__remember {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-size-caption);
+    color: var(--gray);
+    cursor: pointer;
+
+    input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: var(--btn-bordo);
+      cursor: pointer;
+    }
+  }
+
+  &__forgot {
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-bold);
+    color: var(--btn-bordo);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--btn-dark-bordo);
+    }
+  }
+
+  // ---------- кнопки (стили компонента Button переопределяем через обёртку) ----------
+  &__submit .button_added {
+    box-sizing: border-box;
+    height: 50px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: var(--font-size-body);
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--btn-dark-bordo);
+    }
+  }
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0;
+    font-size: var(--font-size-small);
+    color: var(--gray);
+
+    &::before,
+    &::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-notice);
+    }
+  }
+
+  &__google .button_default {
+    box-sizing: border-box;
+    height: 50px;
+    padding: 0;
+    gap: 8px;
+    border: 1px solid var(--btn-bordo);
+    border-radius: 10px;
+    background-color: var(--cream);
+    font-size: var(--font-size-body);
+    transition: background-color 0.2s ease;
+
+    &::before {
+      content: 'G';
+      font-weight: var(--font-weight-bold);
+    }
+
+    &:hover {
+      background-color: var(--bg-white);
+    }
+  }
+
+  // ---------- нижний текст ----------
+  &__terms {
+    margin-top: 32px;
+    font-size: var(--font-size-small);
+    color: var(--gray);
+    text-align: center;
+  }
+
+  // ---------- планшет и мобильные: фото убираем ----------
+  @media (max-width: 900px) {
+    &__aside {
+      display: none;
+    }
+
+    &__content {
+      padding: 24px;
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { LandingPage } from './pages/LandingPage/LandingPage';
 import { AllBooksPage } from './pages/AllBooksPage/AllBooksPage.';
 import { QuoteLibraryPage } from './pages/QuoteLibraryPage/QuoteLibraryPage';
 import { BookDetailPage } from './pages/BookDetailPage/BookDetailPage';
+import { RegistrationPage } from './pages/RegistrationPage/RegistrationPage';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/quote-library" element={<LibraryLayout><QuoteLibraryPage /></LibraryLayout>} />
         <Route path="/all-books" element={<LibraryLayout><AllBooksPage /></LibraryLayout>} />
         <Route path="*" element={<Navigate to="/library" replace />} />
+        <Route path='/registration' element={<RegistrationPage />} />
       </Routes>
     </BrowserRouter>
   );

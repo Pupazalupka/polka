@@ -42,4 +42,32 @@ export async function getMe(): Promise<User> {
   const { password: _pw, ...user } = found;
 
   return user;
-};
+}
+
+export async function register(
+  name: string,
+  email: string,
+  password: string
+): Promise<LoginResponse> {
+  const check = await fetch(`${API_URL}/users?email=${encodeURIComponent(email)}`);
+  if (!check.ok) throw new Error('Network error');
+
+  const existing = (await check.json()) as UserWithPassword[];
+  if (existing.length > 0) throw new Error('Email already exists');
+
+  const res = await fetch(`${API_URL}/users`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, password }),
+  });
+  if (!res.ok) throw new Error('Network error');
+
+  const created = (await res.json()) as UserWithPassword;
+  const { password: _pw, ...user } = created;
+
+  const token = `fake-token-${user.id}`;
+  localStorage.setItem('token', token);
+  localStorage.setItem('user', JSON.stringify(user));
+
+  return { token, user };
+}

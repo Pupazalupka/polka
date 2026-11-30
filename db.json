@@ -11,15 +11,19 @@
       "name": "Мария",
       "email": "maria@example.com",
       "password": "qwerty"
+    },
+    {
+      "name": "Эдуард Абзалов",
+      "email": "eduardabzalov4@gmail.com",
+      "password": "12341234",
+      "id": "vXlrrsaN7Pc"
     }
   ],
-
-  "stats":{
+  "stats": {
     "readerCount": 1000,
     "saveQuotesCount": 5000,
     "returnRate": 75
   },
-
   "books": [
     {
       "id": "1",
@@ -57,5 +61,6 @@
       "image": "/img/1984.jpg",
       "progress": 43
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
